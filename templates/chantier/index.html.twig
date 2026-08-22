@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des chantiers - J4R{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Liste des chantiers</h1>
+
+    <div id="alert-zone"></div>
+
+    {% if chantiers is empty %}
+        <div class="alert alert-info">Aucun chantier enregistré pour le moment.</div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-bordered bg-white align-middle shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Chantier</th>
+                        <th>Adresse</th>
+                        <th>Date de début</th>
+                        <th>Équipements</th>
+                        <th>Statut</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for chantier in chantiers %}
+                        <tr id="chantier-row-{{ chantier.id }}" data-chantier-id="{{ chantier.id }}">
+                            <td class="fw-semibold">{{ chantier.nom }}</td>
+                            <td>{{ chantier.adresse }}</td>
+                            <td>{{ chantier.dateDebut ? chantier.dateDebut|date('d/m/Y') : '-' }}</td>
+                            <td>
+                                {% for equipement in chantier.equipements %}
+                                    <span class="badge text-bg-secondary mb-1">
+                                        {{ equipement.nom }} (x{{ equipement.quantite }})
+                                    </span>
+                                {% else %}
+                                    <span class="text-muted fst-italic">Aucun équipement</span>
+                                {% endfor %}
+                            </td>
+                            <td>
+                                <span class="badge statut-badge {{ chantier.statut == 'termine' ? 'text-bg-success' : (chantier.statut == 'en_cours' ? 'text-bg-warning' : 'text-bg-secondary') }}">
+                                    {{ chantier.statutLabel }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-success btn-terminer"
+                                    data-id="{{ chantier.id }}"
+                                    {% if chantier.statut == 'termine' %}disabled{% endif %}
+                                >
+                                    {% if chantier.statut == 'termine' %}
+                                        ✅ Terminé
+                                    {% else %}
+                                        Marquer comme terminé
+                                    {% endif %}
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    <script src="/js/app.js"></script>
+{% endblock %}

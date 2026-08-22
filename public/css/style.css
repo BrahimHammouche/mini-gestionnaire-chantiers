@@ -1,0 +1,11 @@
+.statut-badge {
+    font-size: 0.85rem;
+}
+
+.btn-terminer:disabled {
+    opacity: 0.75;
+}
+
+#alert-zone .alert {
+    transition: opacity 0.3s ease;
+}
